@@ -1,0 +1,15 @@
+{
+  "name": "anti-slop-kit",
+  "plugins": [
+    {
+      "name": "anti-slop-kit",
+      "source": "./",
+      "description": "Agent skills that make AI-assisted writing read like its author: a grep gate that exits 1 on banned words, empty phrases, dash overuse and clusters of soft tells, a by-hand pattern check, a five-dimension critic loop with a retry cap, a voice profile from real samples and a drift check against it. Optional Ukrainian and Russian packs.",
+      "version": "0.1.0"
+    }
+  ],
+  "owner": {
+    "name": "Artem Mavrin",
+    "url": "https://github.com/mavrin-xv"
+  }
+}

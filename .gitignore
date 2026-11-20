@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.local.json
+# your own samples and drafts can hold private writing: keep them out of git
+private/
+*-private.md
+.DS_Store

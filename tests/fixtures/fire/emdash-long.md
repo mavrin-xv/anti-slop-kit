@@ -1,0 +1,1 @@
+We open at eight — earlier on Saturdays — and close at six. Bring the bike in the morning — we will call you by lunch — and pick it up after work. That is the whole process for most repairs this month.

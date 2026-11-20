@@ -1,0 +1,142 @@
+# Core token list (English) for scripts/slop_grep.py.
+# [banned] and [phrases] fail the run. [adverbs] and [soft] warn; 3+ different ones in one
+# paragraph fail as a cluster. Words of 4+ letters match their inflections
+# (leverage -> leveraging). A line starting with "re:" is a raw regex for tokens that need
+# context. Language packs with the same format live in packs/.
+#
+# Sources: the word lists of petergyang/no-ai-slop (MIT) and the ai-tells additions of
+# boringmarketer/boring-marketing-skills (MIT). The context regexes are ours.
+# Edit this file, then run tests/test_slop_grep.py: it catches a regex that stopped
+# compiling or a control byte pasted in by a shell.
+
+[banned]
+delve
+foster
+re: (?<![\d.x])(?<!\d\s)(?<!\dx\s)\bleverag(?:e|es|ed|ing)\b(?!\s+(?:ratio|trading|position|factor)s?\b)
+utilize
+facilitate
+empower
+streamline
+robust
+cutting-edge
+paradigm shift
+game changer
+game-changer
+this is huge
+this changes everything
+tapestry
+realm
+beacon
+multifaceted
+meticulous
+intricate
+paramount
+transformative
+re: \belevat(?:e|es|ed|ing)\b(?!\s+(?:p\d\d|latency|latencies|tail|error|errors|cpu|memory|privileges?|permissions?|risk|levels?|temperature)\b)
+embark
+supercharge
+re: \bharness(?:es|ed|ing)?\s+(?:the|its|their|your|our|this|that|ai|new|modern)\b
+harnessing
+ever-evolving
+seamless
+holistic
+bolster
+myriad
+plethora
+re: \bshowcas(?:e|es|ed|ing)\b
+re: \bunlock(?:s|ed|ing)?\s+(?:your|new|real|true|full|hidden|growth|potential|value|the\s+(?:power|potential|full|true|secret|value|door))\b
+unleash
+re: \brevolutioni[sz](?:e|es|ed|ing)\b
+spearhead
+invaluable
+pivotal
+testament to
+treasure trove
+battle-tested
+battle tested
+no fluff
+no-fluff
+actionable insights
+look no further
+re: \b(?:has|have|got)\s+you\s+covered\b
+without breaking the bank
+secret sauce
+to the next level
+next-level
+built different
+built for the bold
+win-win
+state-of-the-art
+world-class
+best-in-class
+endeavor
+endeavour
+re: \bsynerg(?:y|ies|istic)\b
+quiet confidence
+re: \bquietly\s+(?:powerful|confident|growing|building|compounding|brilliant|revolutionary|transforming)\b
+ever-changing
+fast-paced world
+# false-inclusive opener: "Whether you're a founder or a freelancer"
+re: \bwhether\s+you(?:'re|\s+are)\s+an?\s+[\w-]+(?:\s+[\w-]+){0,3}\s+or\s+an?\s
+# dramatic pivot: "Enter Acme."
+re: (?:^|[.!?]\s+)(?-i:Enter\s+[A-Z][\w.-]*(?:\s+[A-Z][\w.-]*){0,2}\.)
+
+[phrases]
+it's worth noting
+it is worth noting
+it's important to note
+at the end of the day
+when it comes to
+at its core
+in today's world
+in the age of
+in the world of
+the reality is
+the truth is
+in terms of
+with regard to
+going forward
+in this article
+let's dive in
+in conclusion
+more than just a
+needless to say
+that being said
+the key takeaway
+double-edged sword
+buckle up
+here's the kicker
+let me be clear
+it's important to remember
+studies have shown
+hope this helps
+great question
+
+[adverbs]
+just
+literally
+honestly
+simply
+actually
+truly
+fundamentally
+importantly
+crucially
+inherently
+inevitably
+
+[soft]
+# closing words that usually start a recap ending: check the line
+ultimately
+overall
+# quiet-register tells: fine once, a tell as house style
+quietly
+re: \b(?:do|doing|did|does|done|put\s+in|trust|respect|show\s+up\s+for)\s+the\s+work\b
+re: \bcompound(?:s|ed|ing)?\s+(?:over\s+time|quietly|daily|weekly|monthly)\b|\b(?:will|they|it|this|these|habits|actions|wins|gains|efforts|small\s+\w+)\s+compound(?:s|ed)?\b(?!\s+(?:interest|protocol|finance|v[23]|token|annual))
+deep dive
+unpack
+re: ^\s*(?:moreover|furthermore|additionally|notably),
+research suggests
+akin to
+think of it as
+earn the right to
