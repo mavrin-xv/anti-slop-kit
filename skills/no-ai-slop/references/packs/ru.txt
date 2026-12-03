@@ -1,3 +1,4 @@
+# Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
 # Russian pack for slop_grep.py. Loaded by --pack ru, or automatically for a file where
 # 30%+ of the words are Cyrillic. Same format as ../slop-tokens.txt.
 # Worked fixes and the patterns in Russian: ../ua-ru.md.

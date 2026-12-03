@@ -36,6 +36,7 @@ for s in "$HERE"/skills/*/; do
     warn "backed up existing $name"
   fi
   cp -R "$s" "$DEST/skills/$name"
+  cp -R "$HERE/templates" "$DEST/skills/$name/"   # blank profile and example config travel with each skill
   find "$DEST/skills/$name" -name __pycache__ -type d -prune -exec rm -r {} + 2>/dev/null || true
   say "installed skill $name"
 done

@@ -15,7 +15,7 @@ function words, and are rarer than function words. They are candidates for a hum
 not a fingerprint.
 
 With --draft, each metric of the draft is checked against the range of the samples
-(min to max, widened by 25% of the range on each side). Outside the range is a drift flag
+(min to max, widened by 25% of the range on each side: the constant DRIFT_PAD). Outside the range is a drift flag
 for the voice-check skill to quote, not a failure by itself.
 
 Exit codes: 0 done (with or without drift flags), 1 fewer than 5 samples, 2 usage error.
@@ -104,6 +104,8 @@ def measure(text):
     }
 
 
+# Drift range: the sample min-max is widened by this share of the range on each side.
+DRIFT_PAD = 0.25
 METRICS = ["words_per_sentence", "sentence_spread", "short_share", "long_share", "fragment_share",
            "sentences_per_paragraph", "dashes_per_1k", "exclaims_per_1k", "question_share",
            "first_person_per_100", "longest_flat_run"]
@@ -127,7 +129,7 @@ def ranges(per_text):
     for k in METRICS:
         vals = [m[k] for m in per_text]
         lo, hi = min(vals), max(vals)
-        pad = (hi - lo) * 0.25
+        pad = (hi - lo) * DRIFT_PAD
         out[k] = {"mean": round(statistics.mean(vals), 2), "min": lo, "max": hi,
                   "allowed": [round(lo - pad, 2), round(hi + pad, 2)]}
     return out

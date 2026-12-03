@@ -34,6 +34,10 @@ re-runs the same gate, so a draft cannot score its way past a hard hit.
 
 Score with the evidence: each score under its bar quotes the line that keeps it there.
 
+The bars are a shipped example. If the user has set their own (a "Critic bars" line in the voice
+profile or in the request), use those. How to set them from five best and five worst pieces: see
+`docs/build-your-own-canon.md` in the pack repo.
+
 ```bash
 python3 ../no-ai-slop/scripts/slop_grep.py draft.md --mode long
 python3 ../no-ai-slop/scripts/slop_grep.py hook.txt --mode short     # the first line alone

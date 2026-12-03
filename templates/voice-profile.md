@@ -33,3 +33,7 @@ Counter-samples: <whose copy was used to falsify claims>.
 - Claims sharpened after the counter-sample test:
 - Owner corrections from the test loop (round, line, why):
 - Aspirations the owner named that the samples do not show yet:
+
+## Critic bars (optional)
+
+Hook <8>/10, first line <9>/10, facts <8>/10, economy <8>/10, reader path <3>/5. Leave this section out to use the defaults in critic-loop. How to set them: docs/build-your-own-canon.md in the pack repo.

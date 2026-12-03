@@ -63,7 +63,7 @@ sharpened in the profile's notes.
 
 ## Step 4: write the profile
 
-Fill `../../templates/voice-profile.md`. One page. A writer or a model should be able to read it
+Fill `../../templates/voice-profile.md` (after install: `templates/voice-profile.md` in this skill folder). One page. A writer or a model should be able to read it
 in two minutes and write a passable first draft.
 
 ## Step 5: the test loop
@@ -92,5 +92,5 @@ round three with the open lines written down.
 
 - `scripts/voice_stats.py`: the measured half. `--draft` compares a draft to the samples and
   flags drift; voice-check uses it.
-- `../../templates/voice-profile.md`: the blank profile.
-- `../../examples/fernhill-bikes/voice-profile.md`: a filled profile from five invented samples.
+- `../../templates/voice-profile.md`: the blank profile. The installer copies it to `templates/` inside this skill.
+- `../../examples/fernhill-bikes/voice-profile.md`: a filled profile from five invented samples (pack repo only).

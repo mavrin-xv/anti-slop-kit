@@ -2,6 +2,8 @@
 
 Notes for coding agents (Claude Code, Codex, Cursor, others) working on this repository.
 
+If you were asked to install this pack or use it on someone's own writing, this file is not your entry point: follow `## For agents: start here` in [README.md](README.md).
+
 ## What this is
 
 Four Agent Skills for checking and editing writing. The product is the `SKILL.md` text, two word-list files and two small Python scripts. No server, no network, no dependencies beyond the Python standard library.
@@ -13,6 +15,8 @@ Four Agent Skills for checking and editing writing. The product is the `SKILL.md
 - `skills/no-ai-slop/references/slop-tokens.txt` and `references/packs/*.txt`: word lists in four buckets (`[banned]`, `[phrases]` hard; `[adverbs]`, `[soft]` warnings). One entry per line; `re: ` starts a regex.
 - `skills/voice-extractor/scripts/voice_stats.py`: rhythm metrics for samples, drift flags for a draft.
 - `templates/voice-profile.md`: the blank profile.
+- `templates/slop-config.example.json`: the built-in thresholds of `slop_grep.py` as a JSON file for `--config`. Keep it equal to the defaults in the script.
+- `docs/build-your-own-canon.md`: how a user replaces the shipped lists, bars and profile with their own.
 - `examples/fernhill-bikes/`: an invented repair shop. `draft-sloppy.md` must exit 1 and `draft-clean.md` must exit 0; do not "fix" the sloppy one.
 - `tests/fixtures/fire/` must all exit 1, `tests/fixtures/silent/` must all exit 0.
 

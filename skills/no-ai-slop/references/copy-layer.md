@@ -1,5 +1,7 @@
 # Copy layer: seven rules for selling surfaces only
 
+> Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
+
 The slop rules make prose honest. These seven make selling copy work, and none of them is
 greppable. They come from public copywriting advice that circulated as "things to tell your AI
 for better copy"; the nine rules from that list that were already slop rules (dashes, AI lexicon,

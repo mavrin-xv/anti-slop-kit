@@ -85,6 +85,9 @@ script enforces it; do not eyeball it. Adverbs such as "just", "actually" and "h
 warnings, not bans: cut them when they add nothing, keep them when they carry emphasis or rhythm.
 Three different ones in one paragraph fail as a cluster.
 
+The shipped lists are an example. Pass your own with `--tokens FILE` and your own thresholds with
+`--config FILE`; how to build both from your texts: see `docs/build-your-own-canon.md` in the pack repo.
+
 ## Patterns to cut (the reading half)
 
 **Binary contrasts.** "This is not X. It's Y." / "The question isn't X, it's Y." / "It's not just X

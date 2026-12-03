@@ -14,7 +14,7 @@ The six-dimension drift check is adapted from boringmarketer/boring-marketing-sk
 ## Inputs
 
 - The draft, as it would ship.
-- The voice profile (`../../templates/voice-profile.md` format).
+- The voice profile (`../../templates/voice-profile.md` format; after install the blank is in this skill's `templates/` folder).
 - The samples the profile came from, if available, for the measured check.
 
 ## Step 1: slop floor

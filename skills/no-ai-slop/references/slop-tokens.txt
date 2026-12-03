@@ -1,3 +1,4 @@
+# Shipped example. Replace with your own: see docs/build-your-own-canon.md in the pack repo.
 # Core token list (English) for scripts/slop_grep.py.
 # [banned] and [phrases] fail the run. [adverbs] and [soft] warn; 3+ different ones in one
 # paragraph fail as a cluster. Words of 4+ letters match their inflections

@@ -19,10 +19,20 @@ git clone https://github.com/mavrin-xv/anti-slop-kit && cd anti-slop-kit
 ```
 
 <!-- install-notes:start -->
-Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/anti-slop-kit` and then `/plugin install anti-slop-kit@anti-slop-kit`. For Codex or another agent that reads `SKILL.md`, copy the folders under `skills/` into its skills directory. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
+Other ways in: as a Claude Code plugin, run `/plugin marketplace add mavrin-xv/anti-slop-kit` and then `/plugin install anti-slop-kit@anti-slop-kit`. For Codex or another agent that reads `SKILL.md`, copy each folder under `skills/` into its skills directory (Codex CLI: `~/.codex/skills/`) and copy `templates/` into each copied skill folder, which is what `install.sh` does; an agent with no skills directory can read `skills/<name>/SKILL.md` straight from the clone. On Windows, run `install.sh` from Git Bash or WSL and type `py -3` where these docs say `python3`.
 <!-- install-notes:end -->
 
 Then tell your agent: `check this draft for slop` or `does this sound like me?` or `score this post before I publish it`
+
+## For agents: start here
+
+Needs Python 3.8+ and nothing else: no accounts, keys or network.
+
+1. Install (above), and keep the clone: `docs/` and `examples/` are not copied into the skills folder. Paths inside a `SKILL.md` are relative to that skill's folder, so call scripts by their full path, for example `python3 ~/.claude/skills/no-ai-slop/scripts/slop_grep.py draft.md`.
+2. Prove it works: run the Quick start command below; it must exit 1 on `draft-sloppy.md` and 0 on `draft-clean.md`.
+3. Read `skills/no-ai-slop/SKILL.md` first. For a voice profile read `skills/voice-extractor/SKILL.md`, then `voice-check`; `critic-loop` comes last.
+4. Ask the owner: which draft and where it will be published (sets `--mode`), and for a voice profile 5 to 30 of their own unedited texts in one format plus one or two texts by someone else in their niche.
+5. Fill the slots for their project, not the shipped example: `templates/voice-profile.md` (filled by `voice-extractor`), their own word list for `--tokens` and thresholds for `--config` (copy `templates/slop-config.example.json`), and their critic bars. The word lists, bars and the Fernhill profile are one writer's defaults; [docs/build-your-own-canon.md](docs/build-your-own-canon.md) has a recipe with a test for each slot.
 
 ---
 
@@ -109,6 +119,10 @@ The clean draft gets 0 drift flags. The detect report, the critic loop run and t
 
 The script is a floor, not a verdict. It catches the vocabulary and the counting; the reading half catches shape, which is where most of the tells live. Every later skill re-runs the gate, so no score can carry an exit-1 draft through.
 
+## Make it yours
+
+The word lists, the critic bars and the example profile are a shipped example of one writer's taste. Build your own banned list from 20 of your texts and pass it with `--tokens`, set the bars from your five best and five worst pieces, and extract your voice with `voice-extractor`. The steps and the held-out tests are in [docs/build-your-own-canon.md](docs/build-your-own-canon.md).
+
 ## Configure
 
 | Setting | Where | Default |
@@ -117,13 +131,15 @@ The script is a floor, not a verdict. It catches the vocabulary and the counting
 | Packs | `--pack auto`, `none`, or a list such as `ua` | auto: all packs when 30% of words are Cyrillic |
 | Your own list | `--tokens my-list.txt` | the core file |
 | Mode | `--mode short`, `long`, `spoken`, `auto` | auto from the file name: `*.spoken.txt` spoken, `slides.md` short, else long |
-| Dash budget | `EM_BUDGET` at the top of `slop_grep.py` | short 0, long max(2, words/150), spoken not counted |
-| Cluster size | `CLUSTER_AT` in `slop_grep.py` | 3 different soft words in one paragraph |
-| Score gate | `--min-score N` | off |
+| Thresholds file | `--config my-config.json`, copied from `templates/slop-config.example.json` | built-in defaults; a command-line flag wins over the file |
+| Dash budget | `em_dash_floor` and `em_dash_words_per_dash` in the config (per-mode table: `EM_BUDGET` in `slop_grep.py`) | short 0, long max(2, words/150), spoken not counted |
+| Cluster size | `cluster_at` in the config | 3 different soft words in one paragraph |
+| Score gate | `--min-score N`, or `min_score` in the config | off |
+| Score weights | `weights` and `lambda` in the config | banned 3, soft 1, 100 * exp(-0.03 * density) |
 | Critic bars | `skills/critic-loop/SKILL.md` | hook 8 (first line 9), facts 8, economy 8, reader path 3/5 |
-| Drift range | `voice_stats.py` | sample min to max, widened by a quarter of the range |
+| Drift range | `DRIFT_PAD` in `skills/voice-extractor/scripts/voice_stats.py` | sample min to max, widened by a quarter of the range |
 
-Install without the script: copy the folders in `skills/` to `~/.claude/skills/` (or your agent's skills folder).
+Install without the script: copy the folders in `skills/` to `~/.claude/skills/` (or your agent's skills folder), then copy `templates/` into each of them.
 
 ## Honest limits
 

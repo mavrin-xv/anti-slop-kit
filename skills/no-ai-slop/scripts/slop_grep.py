@@ -4,6 +4,7 @@
 Usage:
     python3 slop_grep.py <file|glob> [...] [--mode short|long|spoken|auto]
                          [--pack auto|none|ua,ru] [--tokens FILE] [--min-score N] [--json]
+                         [--config FILE]
     cat draft.md | python3 slop_grep.py --stdin --mode short
 
 Modes (default auto, picked from the file name):
@@ -34,6 +35,10 @@ Token file format: [banned] and [phrases] fail, [adverbs] and [soft] warn. A pla
 word or phrase; words of 4+ letters also match their inflections (leverage -> leveraging).
 Commas between words are optional, e with diaeresis = e, curly apostrophes = straight.
 A line "re: <regex>" is a raw regex for tokens that need context.
+
+Config: --config FILE reads a JSON object and overrides the built-in thresholds: cluster_at,
+lambda, weights, em_dash_floor, em_dash_words_per_dash, min_score. A flag on the command line
+wins over the file; unknown keys are ignored. Example: templates/slop-config.example.json.
 
 A clean run is a floor, not acceptance. The pattern half (binary contrasts, faux-insight
 setups, colon reveals, kickers) is read by hand: see ../SKILL.md.
@@ -92,6 +97,43 @@ WEIGHT = {"banned": 3, "phrases": 3, "emoji-heading": 3, "cluster": 3, "em-dash"
           "adverbs": 1, "soft": 1, "mid-bold": 1, "no-source": 1, "multi-link": 0.5}
 LAMBDA = 0.03
 CLUSTER_AT = 3
+EM_FLOOR = 2          # long copy: never fewer than this many dashes allowed
+EM_WORDS = 150        # long copy: one dash per this many Latin words
+DEFAULTS = {"weights": dict(WEIGHT), "lambda": LAMBDA, "cluster_at": CLUSTER_AT,
+            "em_dash_floor": EM_FLOOR, "em_dash_words_per_dash": EM_WORDS}
+
+
+def load_config(path):
+    """Read the optional JSON config. Raises ValueError with a one-line message."""
+    try:
+        with io.open(path, encoding="utf-8") as fh:
+            cfg = json.load(fh)
+    except (OSError, ValueError) as e:
+        raise ValueError("cannot read config %s: %s" % (path, str(e).splitlines()[0]))
+    if not isinstance(cfg, dict):
+        raise ValueError("cannot read config %s: top level must be a JSON object" % path)
+    return cfg
+
+
+def apply_config(cfg):
+    """Set the thresholds from built-in defaults plus cfg. Unknown keys are ignored."""
+    global WEIGHT, LAMBDA, CLUSTER_AT, EM_FLOOR, EM_WORDS
+
+    def num(key, low):
+        v = cfg.get(key, DEFAULTS[key])
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or v < low:
+            raise ValueError("config key %s must be a number >= %s" % (key, low))
+        return v
+
+    w = cfg.get("weights", {})
+    if not isinstance(w, dict) or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                                      for v in w.values()):
+        raise ValueError("config key weights must be an object of numbers")
+    WEIGHT = dict(DEFAULTS["weights"], **w)
+    LAMBDA = num("lambda", 0)
+    CLUSTER_AT = int(num("cluster_at", 1))
+    EM_FLOOR = int(num("em_dash_floor", 0))
+    EM_WORDS = int(num("em_dash_words_per_dash", 1))
 
 
 def normalize(s):
@@ -275,7 +317,7 @@ def scan(text, mode, buckets, is_html=False):
 
     budget = EM_BUDGET[mode]
     if budget == "density":
-        budget = max(2, (n_words - cyr_words) // 150)
+        budget = max(EM_FLOOR, (n_words - cyr_words) // EM_WORDS)
     over = 0
     if budget is not None and em_total > budget:
         over = em_total - budget
@@ -405,10 +447,24 @@ def main(argv=None):
     ap.add_argument("--min-score", type=int, default=None, help="exit 1 when the score is below N")
     ap.add_argument("--stdin", action="store_true", help="read the text from stdin")
     ap.add_argument("--json", action="store_true", help="machine-readable report")
+    ap.add_argument("--config", default=None, help="JSON file with thresholds and weights")
     try:
         a = ap.parse_args(argv)
     except SystemExit as e:
         return 0 if e.code == 0 else 2
+    try:
+        cfg = load_config(a.config) if a.config else {}
+        apply_config(cfg)
+    except ValueError as e:
+        print(e)
+        return 2
+    if "min_score" in cfg:
+        ms = cfg["min_score"]
+        if isinstance(ms, bool) or not isinstance(ms, (int, float)):
+            print("config key min_score must be a number")
+            return 2
+        if a.min_score is None:
+            a.min_score = ms
     if not os.path.isfile(a.tokens):
         print("no token file at %s" % a.tokens)
         return 2
